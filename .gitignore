@@ -1,0 +1,20 @@
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# Python Bytecode & Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# SQLite Database & Runtime Logs
+*.db
+*.sqlite3
+honeytokens.db
+
+# macOS System Files
+.DS_Store
+.AppleDouble
+.LSOverride
+
