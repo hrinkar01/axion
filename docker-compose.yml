@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  axion-gateway:
+    build: .
+    container_name: axion_deception_node
+    restart: unless-stopped
+    ports:
+      - "80:8000"
+    environment:
+      - AXION_NAME=ApexFintech Staging Gateway
+      - AXION_ALERT_WEBHOOK=
+      - OLLAMA_URL=http://host.docker.internal:11434/api/generate
+      - OLLAMA_MODEL=qwen2.5:3b
+    volumes:
+      - ./data:/app/data
