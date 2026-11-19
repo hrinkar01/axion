@@ -206,11 +206,15 @@ def build_synopsis():
     p_name = doc.add_paragraph()
     p_name.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_name.paragraph_format.space_before = Pt(2)
-    p_name.paragraph_format.space_after = Pt(24)
-    r_name = p_name.add_run("Hrinkar (RTU Roll No.: ……………………)")
-    r_name.font.name = "Times New Roman"
-    r_name.font.size = Pt(13)
-    r_name.bold = True
+    p_name.paragraph_format.space_after = Pt(20)
+    r_n1 = p_name.add_run("Hrinkar (RTU Roll No.: ……………………)\n")
+    r_n1.font.name = "Times New Roman"
+    r_n1.font.size = Pt(12)
+    r_n1.bold = True
+    r_n2 = p_name.add_run("Hiral (RTU Roll No.: ……………………)")
+    r_n2.font.name = "Times New Roman"
+    r_n2.font.size = Pt(12)
+    r_n2.bold = True
 
     # Guide & HOD table
     guide_table = doc.add_table(rows=1, cols=2)
@@ -395,19 +399,30 @@ def build_synopsis():
     # 5. Individual Project Contribution:
     add_section_header("Individual Project Contribution:")
     add_p(
-        "As the sole architect and developer of AXION, my individual contributions encompass the entire systems engineering and cybersecurity lifecycle:"
+        "The AXION project was developed collaboratively with clear division of responsibilities across the AI and systems engineering domains:"
     )
 
-    contributions = [
-        ("• Architecture & Conceptual Design: ", "Formulated the 'Deception over Rejection' paradigm, analyzing flaws in Cloudflare WAF and classic honeypots, and conceptualized the hybrid architecture combining generative personas, canary tokens, and socket tarpits."),
-        ("• Core Engine Implementation: ", "Authored the complete Python ASGI codebase: developed the wildcard gateway (gateway.py), the heuristic classifier with URL-decoding normalization (classifier.py), and the drop-in AxionShield ASGI middleware (middleware.py)."),
-        ("• Canary Honeytoken Engine: ", "Designed and implemented canary.py, creating cryptographic generators for AWS IAM keys, GitHub PATs, Stripe live secrets, OpenAI keys, and JWT tokens, alongside relational schema persistence in SQLite 3 (honeytokens.db)."),
-        ("• Socket Tarpit & Anti-DoS Caching: ", "Engineered the asynchronous chunked streaming tarpit (tarpit.py) achieving 15.03-second scanner hold times, and designed the in-memory LRU cache (cache.py) providing sub-0.2ms latency to defeat Denial-of-Wallet botnet sweeps."),
-        ("• Generative AI & Persona Synthesis: ", "Integrated Ollama local inference using strict JSON-Schema prompt structures (illusion.py) and authored realistic local fallback personas (PostgreSQL crashes, Django debug pages, UNIX configs)."),
-        ("• DevOps, CLI & Live Monitoring: ", "Built the unified Typer CLI (cli.py), developed the live terminal dashboard with rich.live (dashboard.py), configured async Discord/Slack alerting (notifier.py), and containerized the system with Docker and Docker Compose."),
-        ("• Benchmarking & Empirical Verification: ", "Conducted penetration tests and benchmarks using sqlmap and ffuf against isolated cloud nodes to validate tarpit thread exhaustion, cache throughput, and attribution reliability.")
+    add_p("Hiral — AI & Generative Deception Lead:", bold_prefix=None, align=WD_ALIGN_PARAGRAPH.LEFT, space_before=6, space_after=2)
+    hiral_contributions = [
+        ("• Generative AI & Persona Synthesis: ", "Integrated Ollama local inference runtime (qwen2.5:3b, llama3.2:3b) using strict JSON-Schema prompt structures (illusion.py) to produce structured HTTP status codes, headers, and deceptive bodies."),
+        ("• Prompt Engineering & Deceptive Scenarios: ", "Authored context-aware system prompts and realistic deceptive personas that simulate vulnerable web applications (PostgreSQL/MySQL database error traces, Django debug stack traces, and UNIX configuration files)."),
+        ("• Local Fallback Synthesis: ", "Engineered the instant pre-rendered persona fallback mechanism ensuring sub-millisecond responses when local models are offline or under heavy load."),
+        ("• Deceptive Fidelity Evaluation: ", "Evaluated and benchmarked generative response realism against offensive LLM penetration frameworks (PentestGPT, AutoGPT) to prevent AI honeypot fingerprinting.")
     ]
-    for pfx, ctext in contributions:
+    for pfx, ctext in hiral_contributions:
+        add_p(ctext, bold_prefix=pfx)
+
+    add_p("Hrinkar — Systems Architecture & Security Infrastructure Lead:", bold_prefix=None, align=WD_ALIGN_PARAGRAPH.LEFT, space_before=8, space_after=2)
+    hrinkar_contributions = [
+        ("• Architecture & Conceptual Design: ", "Formulated the 'Deception over Rejection' paradigm, analyzing flaws in Cloudflare WAF and classic honeypots, and conceptualized the hybrid architecture combining generative personas, canary tokens, and socket tarpits."),
+        ("• Core Network & Gateway Engine: ", "Authored the high-concurrency Python ASGI codebase: developed the wildcard gateway (gateway.py) and the 1-line zero-overhead drop-in ASGI middleware (AxionShield in middleware.py)."),
+        ("• Heuristic Intent Classification: ", "Built classifier.py with URL-normalization and percent-encoding decoding to prevent path traversal bypasses (..%2F)."),
+        ("• Socket Tarpit & Anti-DoS Caching: ", "Engineered the asynchronous chunked streaming tarpit (tarpit.py) achieving 15.03-second scanner hold times, and designed the in-memory LRU cache (cache.py) providing sub-0.2ms latency to defeat Denial-of-Wallet botnet sweeps."),
+        ("• Canary Honeytoken Vault: ", "Implemented canary.py, generating authentic AWS IAM keys, GitHub PATs, Stripe keys, OpenAI keys, and JWT tokens, alongside relational schema persistence in SQLite 3 (honeytokens.db)."),
+        ("• DevOps, CLI & Live Monitoring: ", "Built the unified Typer CLI (cli.py), developed the live terminal dashboard with rich.live (dashboard.py), configured async Discord/Slack alerting (notifier.py), and containerized the system with Docker and Docker Compose."),
+        ("• Benchmarking & Empirical Verification: ", "Conducted offensive security benchmarks using sqlmap and ffuf against isolated cloud nodes to validate tarpit thread exhaustion, cache throughput, and attribution reliability.")
+    ]
+    for pfx, ctext in hrinkar_contributions:
         add_p(ctext, bold_prefix=pfx)
 
     # Save finalized document
@@ -425,6 +440,7 @@ def build_synopsis():
 
 **Submitted by:**  
 **Hrinkar (RTU Roll No.: ……………………)**  
+**Hiral (RTU Roll No.: ……………………)**  
 
 | Project Guide | Head of Department |
 | :--- | :--- |
@@ -522,15 +538,22 @@ AXION processes incoming adversarial reconnaissance through an eight-phase async
 ---
 
 ## Individual Project Contribution:
-As the sole architect and developer of AXION, my individual contributions encompass the entire systems engineering and cybersecurity lifecycle:
+The AXION project was developed collaboratively with clear division of responsibilities across the AI and systems engineering domains:
 
+### Hiral — AI & Generative Deception Lead:
+- **Generative AI & Persona Synthesis:** Integrated Ollama local inference runtime (`qwen2.5:3b`, `llama3.2:3b`) using strict JSON-Schema prompt structures (`illusion.py`) to produce structured HTTP status codes, headers, and deceptive bodies.
+- **Prompt Engineering & Deceptive Scenarios:** Authored context-aware system prompts and realistic deceptive personas that simulate vulnerable web applications (PostgreSQL/MySQL database error traces, Django debug stack traces, and UNIX configuration files).
+- **Local Fallback Synthesis:** Engineered the instant pre-rendered persona fallback mechanism ensuring sub-millisecond responses when local models are offline or under heavy load.
+- **Deceptive Fidelity Evaluation:** Evaluated and benchmarked generative response realism against offensive LLM penetration frameworks (PentestGPT, AutoGPT) to prevent AI honeypot fingerprinting.
+
+### Hrinkar — Systems Architecture & Security Infrastructure Lead:
 - **Architecture & Conceptual Design:** Formulated the "Deception over Rejection" paradigm, analyzing flaws in Cloudflare WAF and classic honeypots, and conceptualized the hybrid architecture combining generative personas, canary tokens, and socket tarpits.
-- **Core Engine Implementation:** Authored the complete Python ASGI codebase: developed the wildcard gateway (`gateway.py`), the heuristic classifier with URL-decoding normalization (`classifier.py`), and the drop-in `AxionShield` ASGI middleware (`middleware.py`).
-- **Canary Honeytoken Engine:** Designed and implemented `canary.py`, creating cryptographic generators for AWS IAM keys, GitHub PATs, Stripe live secrets, OpenAI keys, and JWT tokens, alongside relational schema persistence in SQLite 3 (`honeytokens.db`).
+- **Core Network & Gateway Engine:** Authored the high-concurrency Python ASGI codebase: developed the wildcard gateway (`gateway.py`) and the 1-line zero-overhead drop-in ASGI middleware (`AxionShield` in `middleware.py`).
+- **Heuristic Intent Classification:** Built `classifier.py` with URL-normalization and percent-encoding decoding to prevent path traversal bypasses (`..%2F`).
 - **Socket Tarpit & Anti-DoS Caching:** Engineered the asynchronous chunked streaming tarpit (`tarpit.py`) achieving 15.03-second scanner hold times, and designed the in-memory LRU cache (`cache.py`) providing sub-0.2ms latency to defeat Denial-of-Wallet botnet sweeps.
-- **Generative AI & Persona Synthesis:** Integrated Ollama local inference using strict JSON-Schema prompt structures (`illusion.py`) and authored realistic local fallback personas (PostgreSQL crashes, Django debug pages, UNIX configs).
+- **Canary Honeytoken Vault:** Implemented `canary.py`, generating authentic AWS IAM keys, GitHub PATs, Stripe keys, OpenAI keys, and JWT tokens, alongside relational schema persistence in SQLite 3 (`honeytokens.db`).
 - **DevOps, CLI & Live Monitoring:** Built the unified Typer CLI (`cli.py`), developed the live terminal dashboard with `rich.live` (`dashboard.py`), configured async Discord/Slack alerting (`notifier.py`), and containerized the system with Docker and Docker Compose.
-- **Benchmarking & Empirical Verification:** Conducted penetration tests and benchmarks using `sqlmap` and `ffuf` against isolated cloud nodes to validate tarpit thread exhaustion, cache throughput, and attribution reliability.
+- **Benchmarking & Empirical Verification:** Conducted offensive security benchmarks using `sqlmap` and `ffuf` against isolated cloud nodes to validate tarpit thread exhaustion, cache throughput, and attribution reliability.
 """
 
     md_path = "/Users/hrinkar/Documents/projects/axion/AXION_PROJECT_REPORT.md"
